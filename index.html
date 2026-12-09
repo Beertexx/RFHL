@@ -222,6 +222,51 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ====== ВКЛАДКА АДМИНЫ ====== */
+        .admins-container {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .admin-card {
+            background: rgba(0, 180, 255, 0.05);
+            border: 1px solid var(--neon);
+            border-radius: 16px;
+            display: inline-block;
+            padding: 30px 40px;
+            box-shadow: 0 0 20px var(--neon-soft);
+        }
+
+        .admin-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .admin-link {
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--neon-strong);
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(0, 180, 255, 0.1);
+            border: 1px solid var(--neon);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px var(--neon);
+        }
+
+        .admin-link:hover {
+            background: var(--neon);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-strong), 0 0 45px var(--neon);
+            text-shadow: none;
+        }
+
         /* ====== ТАБЛИЦА ====== */
         .table-wrap {
             max-height: 600px;
@@ -338,16 +383,13 @@
             height: 50px;
             object-fit: contain;
             flex-shrink: 0;
-            /* Постоянное неоновое свечение для всех */
             filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.8));
         }
 
         /* Для новых прозрачных PNG логотипов */
-        .no-bg {
-            /* Они уже прозрачные, им фон не нужен */
-        }
+        .no-bg { /* ... */ }
 
-        /* Для старых WEBP логотипов с белым фоном (надеваем на них неоновый медальон) */
+        /* Для старых WEBP логотипов с белым фоном */
         .has-bg {
             background-color: #ffffff;
             border-radius: 50%;
@@ -355,7 +397,6 @@
             border: 2px solid var(--neon);
         }
 
-        /* Запасной вариант, если картинка не загрузилась */
         .team-logo-fallback {
             display: none;
             align-items: center;
@@ -511,7 +552,13 @@
             header h1 { font-size: 1.5rem; }
             .progress-section { padding: 15px; }
             .tabs { gap: 10px; }
-            .tab-btn { padding: 10px 20px; font-size: 0.85rem; }
+            .tab-btn { padding: 10px 15px; font-size: 0.8rem; }
+            
+            /* Админы на телефоне */
+            .admins-container { padding: 30px 10px; }
+            .admin-card { padding: 20px; width: 100%; }
+            .admin-role { font-size: 1rem; }
+            .admin-link { font-size: 1.2rem; width: 100%; }
             
             /* Таблица на телефоне */
             table { font-size: 0.8rem; }
@@ -562,11 +609,14 @@
         <div class="progress-percent">Сыграно 0 из 68 матчей — 0%</div>
     </div>
 
+    <!-- ====== КНОПКИ-ВКЛАДКИ ====== -->
     <div class="tabs">
         <button class="tab-btn active" onclick="openTab(event, 'table')">🏆 Турнирная таблица</button>
         <button class="tab-btn" onclick="openTab(event, 'schedule')">📅 Расписание игр</button>
+        <button class="tab-btn" onclick="openTab(event, 'admins')">🛡️ Админы</button>
     </div>
 
+    <!-- ====== ТАБЛИЦА ====== -->
     <div id="table" class="tab-content active">
         
         <!-- ЗАПАДНАЯ КОНФЕРЕНЦИЯ -->
@@ -595,7 +645,6 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Новый PNG с прозрачным фоном -->
                                     <img src="file.webp%20(2).png" class="team-logo-img no-bg" alt="СКА" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#0033A0;">СКА</span>
                                     СКА
@@ -608,7 +657,6 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Новый PNG с прозрачным фоном -->
                                     <img src="без%20имени.png" class="team-logo-img no-bg" alt="Спартак" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#D50032;">СПР</span>
                                     Спартак
@@ -621,7 +669,6 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Старый WEBP с белым фоном (одеваем в медальон) -->
                                     <img src="file (6).webp" class="team-logo-img has-bg" alt="Торпедо" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#003DA5;">ТОР</span>
                                     Торпедо
@@ -634,7 +681,6 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Старый WEBP с белым фоном -->
                                     <img src="file (5).webp" class="team-logo-img has-bg" alt="Динамо Минск" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#0057B8;">ДМ</span>
                                     Динамо Минск
@@ -678,7 +724,6 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Новый PNG с прозрачным фоном (Металлург) -->
                                     <img src="Металлург.png" class="team-logo-img no-bg" alt="Металлург Мг" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#003366;">ММГ</span>
                                     Металлург Мг
@@ -691,7 +736,6 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Старый WEBP с белым фоном -->
                                     <img src="file (3).webp" class="team-logo-img has-bg" alt="Авангард" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#E30613;">АВ</span>
                                     Авангард
@@ -704,7 +748,6 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Новый PNG с прозрачным фоном (Ак Барс) -->
                                     <img src="HC_Ak_Bars_Logo.png" class="team-logo-img no-bg" alt="Ак Барс" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#00843D;">АБ</span>
                                     Ак Барс
@@ -717,7 +760,6 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Старый WEBP с белым фоном -->
                                     <img src="file (1).webp" class="team-logo-img has-bg" alt="Трактор" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#005B9F;">ТР</span>
                                     Трактор
@@ -738,7 +780,7 @@
 
     </div>
 
-    <!-- РАСПИСАНИЕ -->
+    <!-- ====== РАСПИСАНИЕ ====== -->
     <div id="schedule" class="tab-content">
         <div class="card">
             <div class="card-header">📅 Расписание игр (по 2 матча в день)</div>
@@ -848,6 +890,19 @@
                     </ul>
                 </div>
 
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== АДМИНЫ ====== -->
+    <div id="admins" class="tab-content">
+        <div class="card">
+            <div class="card-header">🛡️ Администрация лиги</div>
+            <div class="admins-container">
+                <div class="admin-card">
+                    <span class="admin-role">Главный Админ:</span>
+                    <a href="https://t.me/vosedi" target="_blank" class="admin-link">@vosedi (ТГ)</a>
+                </div>
             </div>
         </div>
     </div>
