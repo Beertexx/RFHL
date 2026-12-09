@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RFHL 2026/2027 — Запад и Восток, таблица, расписание</title>
     
-    <!-- Твоя иконка (исправлено на icon.png.jpg) -->
+    <!-- Твоя иконка для вкладки -->
     <link rel="icon" type="image/jpeg" href="icon.png.jpg?v=3">
 
     <style>
@@ -52,6 +52,18 @@
             box-shadow:
                 0 0 18px var(--neon-soft),
                 inset 0 0 22px rgba(0, 180, 255, 0.08);
+        }
+
+        /* Стили для круглого логотипа на сайте */
+        .site-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%; /* Делает картинку идеально круглой */
+            object-fit: cover; /* Обрезает фото, чтобы не сплющивалось */
+            border: 3px solid var(--neon); /* Неоновая обводка */
+            box-shadow: 0 0 15px var(--neon); /* Свечение вокруг */
+            margin-bottom: 15px; /* Отступ снизу */
+            background-color: #fff; /* Белый фон на случай прозрачности */
         }
 
         header h1 {
@@ -552,6 +564,7 @@
             body { padding: 10px; }
             header { padding: 15px; }
             header h1 { font-size: 1.5rem; }
+            .site-logo { width: 70px; height: 70px; margin-bottom: 10px; }
             .progress-section { padding: 15px; }
             .tabs { gap: 10px; }
             .tab-btn { padding: 10px 15px; font-size: 0.8rem; }
@@ -596,6 +609,9 @@
 <div class="container">
 
     <header>
+        <!-- Твой круглый логотип на сайте -->
+        <img src="icon.png.jpg" alt="Логотип RFHL" class="site-logo">
+        
         <h1>🏒 RFHL 2026/2027</h1>
         <p>Регулярный чемпионат • Западная и Восточная конференции</p>
     </header>
