@@ -373,17 +373,21 @@
             box-shadow: 0 0 8px rgba(231, 76, 60, 0.2);
         }
 
+        /* Подсказка (Легенда) */
         .legend {
             padding: 14px 20px;
             font-size: 0.75rem;
             color: var(--text-dim);
             background: #070d18;
             border-top: 1px solid rgba(0, 180, 255, 0.25);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .legend span {
-            display: inline-block;
-            margin-right: 16px;
+            display: flex;
+            align-items: center;
         }
 
         .legend i {
@@ -391,7 +395,7 @@
             width: 10px;
             height: 10px;
             border-radius: 2px;
-            margin-right: 4px;
+            margin-right: 6px;
             vertical-align: middle;
         }
 
@@ -497,6 +501,9 @@
             .team-name-inner { font-size: 0.85rem; }
             .status-badge { font-size: 0.55rem; padding: 1px 4px; margin-top: 4px; }
             
+            /* Подсказка на телефоне */
+            .legend { font-size: 0.65rem; gap: 10px; padding: 10px 15px; }
+
             /* Расписание на телефоне */
             .schedule-container { padding: 10px; }
             .match-row { padding: 12px 10px; }
@@ -590,9 +597,9 @@
                 </table>
             </div>
             <div class="legend">
-                <span><i style="background:#2ecc71;"></i> 1-е место</span>
-                <span><i style="background:#f1c40f;"></i> 2-3 место</span>
-                <span><i style="background:#e74c3c;"></i> 4-е место</span>
+                <span><i style="background:#2ecc71;"></i> 1-е место (Выход в ПО)</span>
+                <span><i style="background:#f1c40f;"></i> 2-3 место (Выход в ПО)</span>
+                <span><i style="background:#e74c3c;"></i> 4-е место (Не выходит в ПО)</span>
             </div>
         </div>
 
@@ -651,6 +658,11 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="legend">
+                <span><i style="background:#2ecc71;"></i> 1-е место (Выход в ПО)</span>
+                <span><i style="background:#f1c40f;"></i> 2-3 место (Выход в ПО)</span>
+                <span><i style="background:#e74c3c;"></i> 4-е место (Не выходит в ПО)</span>
             </div>
         </div>
 
