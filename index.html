@@ -6,7 +6,7 @@
     <title>RFHL 2026/2027 — Запад и Восток, таблица, расписание</title>
     
     <!-- Твоя иконка для вкладки -->
-    <link rel="icon" type="image/jpeg" href="icon.png.jpg?v=3">
+    <link rel="icon" type="image/png" href="image.png?v=101">
 
     <style>
         * {
@@ -58,12 +58,12 @@
         .site-logo {
             width: 90px;
             height: 90px;
-            border-radius: 50%; /* Делает картинку идеально круглой */
-            object-fit: cover; /* Обрезает фото, чтобы не сплющивалось */
-            border: 3px solid var(--neon); /* Неоновая обводка */
-            box-shadow: 0 0 15px var(--neon); /* Свечение вокруг */
-            margin-bottom: 15px; /* Отступ снизу */
-            background-color: #fff; /* Белый фон на случай прозрачности */
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon);
+            box-shadow: 0 0 15px var(--neon);
+            margin-bottom: 15px;
+            background-color: #fff;
         }
 
         header h1 {
@@ -356,11 +356,10 @@
         }
 
         /* Цвета мест */
-        .pos-1 { background: rgba(46, 204, 113, 0.15); } /* Зеленый */
-        .pos-2, .pos-3 { background: rgba(241, 196, 15, 0.15); } /* Желтый */
-        .pos-4 { background: rgba(231, 76, 60, 0.15); } /* Красный */
+        .pos-1 { background: rgba(46, 204, 113, 0.15); }
+        .pos-2, .pos-3 { background: rgba(241, 196, 15, 0.15); }
+        .pos-4 { background: rgba(231, 76, 60, 0.15); }
 
-        /* Идеально ровный кружок */
         .pos-badge {
             display: inline-flex;
             align-items: center;
@@ -379,7 +378,6 @@
         .pos-2 .pos-badge, .pos-3 .pos-badge { background: #f1c40f; color: #1a2b3c; border-color: #f1c40f; box-shadow: 0 0 10px rgba(241,196,15,0.6); }
         .pos-4 .pos-badge { background: #e74c3c; color: #fff; border-color: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.6); }
 
-        /* Блок с названием и статусом */
         .team-cell {
             text-align: left;
             padding-left: 16px !important;
@@ -393,17 +391,14 @@
             font-size: 1.05rem; 
         }
 
-        /* ====== БАЗОВЫЙ СТИЛЬ ДЛЯ ВСЕХ ЛОГОТИПОВ ====== */
         .team-logo-img {
             width: 50px;
             height: 50px;
             object-fit: contain;
             flex-shrink: 0;
-            /* Постоянное неоновое свечение */
             filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.8));
         }
 
-        /* Белый фон и неоновая обводка для ВСЕХ логотипов */
         .has-bg {
             background-color: #ffffff;
             border-radius: 50%;
@@ -453,7 +448,6 @@
             box-shadow: 0 0 8px rgba(231, 76, 60, 0.2);
         }
 
-        /* Подсказка (Легенда) */
         .legend {
             padding: 14px 20px;
             font-size: 0.75rem;
@@ -569,34 +563,28 @@
             .tabs { gap: 10px; }
             .tab-btn { padding: 10px 15px; font-size: 0.8rem; }
             
-            /* Админы на телефоне */
             .admins-container { padding: 30px 10px; }
             .admin-card { padding: 20px; width: 100%; }
             .admin-role { font-size: 1rem; }
             .admin-link { font-size: 1.2rem; width: 100%; }
             
-            /* Таблица на телефоне */
             table { font-size: 0.8rem; }
             th { padding: 10px 4px; font-size: 0.7rem; }
             td { padding: 12px 4px; }
             
             th:first-child, td:first-child { padding-left: 4px; padding-right: 4px; text-align: center; }
             
-            /* Логотипы на телефоне */
             .team-logo-img { width: 35px; height: 35px; }
             .has-bg { padding: 3px; }
             .team-logo-fallback { width: 35px; height: 35px; font-size: 10px; }
             .team-name-inner { font-size: 0.9rem; gap: 6px; }
             .pos-badge { width: 22px; height: 22px; font-size: 0.7rem; }
             
-            /* Статусы на телефоне */
             .team-cell { padding-left: 6px !important; }
             .status-badge { font-size: 0.55rem; padding: 1px 4px; margin-top: 4px; }
             
-            /* Подсказка на телефоне */
             .legend { font-size: 0.65rem; gap: 10px; padding: 10px 15px; }
 
-            /* Расписание на телефоне */
             .schedule-container { padding: 10px; }
             .match-row { padding: 12px 10px; }
             .match-time { width: 60px; padding: 3px 6px; font-size: 0.7rem; }
@@ -610,7 +598,7 @@
 
     <header>
         <!-- Твой круглый логотип на сайте -->
-        <img src="icon.png.jpg" alt="Логотип RFHL" class="site-logo">
+        <img src="image.png" alt="Логотип RFHL" class="site-logo">
         
         <h1>🏒 RFHL 2026/2027</h1>
         <p>Регулярный чемпионат • Западная и Восточная конференции</p>
