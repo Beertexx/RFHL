@@ -274,7 +274,7 @@
         }
 
         td {
-            padding: 16px 8px; /* Увеличили отступы, чтобы логотипы влезали */
+            padding: 12px 8px;
             text-align: center;
             border-bottom: 1px solid var(--line);
             color: var(--text);
@@ -327,23 +327,41 @@
         .team-name-inner {
             display: flex;
             align-items: center;
-            gap: 12px; /* Отступ между логотипом и текстом */
+            gap: 12px; 
             font-weight: 700;
-            font-size: 1.05rem; /* Чуть больше шрифт */
+            font-size: 1.05rem; 
         }
 
         /* Стили для картинок-логотипов */
-        .team-logo {
-            width: 40px; /* Сделали логотипы больше */
-            height: 40px;
+        .team-logo-img {
+            width: 50px; /* Сделали большими */
+            height: 50px;
             object-fit: contain;
             flex-shrink: 0;
-            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+
+        /* Запасной вариант, если картинка не загрузилась */
+        .team-logo-fallback {
+            display: none; /* По умолчанию скрыт */
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #12233d;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            border: 2px solid rgba(0, 180, 255, 0.4);
+            box-shadow: 0 0 10px rgba(0, 180, 255, 0.3);
         }
 
         .status-badge {
             display: inline-block;
-            margin-top: 6px;
+            margin-top: 8px;
             padding: 2px 8px;
             border-radius: 4px;
             font-size: 0.65rem;
@@ -484,12 +502,13 @@
             /* Таблица на телефоне */
             table { font-size: 0.8rem; }
             th { padding: 10px 4px; font-size: 0.7rem; }
-            td { padding: 10px 4px; }
+            td { padding: 12px 4px; }
             
             th:first-child, td:first-child { padding-left: 4px; padding-right: 4px; text-align: center; }
             
-            /* Логотипы на телефоне (чуть меньше, чтобы влезли) */
-            .team-logo { width: 30px; height: 30px; margin-right: 0; }
+            /* Логотипы на телефоне */
+            .team-logo-img { width: 35px; height: 35px; }
+            .team-logo-fallback { width: 35px; height: 35px; font-size: 10px; }
             .team-name-inner { font-size: 0.9rem; gap: 6px; }
             .pos-badge { width: 22px; height: 22px; font-size: 0.7rem; }
             
@@ -561,7 +580,10 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/d/d1/HC_SKA_Saint_Petersburg_logo.svg/240px-HC_SKA_Saint_Petersburg_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="СКА"> СКА
+                                    <!-- Берем картинки из твоего репозитория -->
+                                    <img src="file.webp" class="team-logo-img" alt="СКА" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#0033A0;">СКА</span>
+                                    СКА
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -571,7 +593,9 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/3/3a/HC_Spartak_Moscow_logo.svg/240px-HC_Spartak_Moscow_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Спартак"> Спартак
+                                    <img src="file (1).webp" class="team-logo-img" alt="Спартак" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#D50032;">СПР</span>
+                                    Спартак
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -581,7 +605,9 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/2/2c/Torpedo_Nizhny_Novgorod_logo.svg/240px-Torpedo_Nizhny_Novgorod_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Торпедо"> Торпедо
+                                    <img src="file (2).webp" class="team-logo-img" alt="Торпедо" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#003DA5;">ТОР</span>
+                                    Торпедо
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -591,7 +617,9 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/3/3f/HC_Dinamo_Minsk_logo.svg/240px-HC_Dinamo_Minsk_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Динамо Минск"> Динамо Минск
+                                    <img src="file (3).webp" class="team-logo-img" alt="Динамо Минск" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#0057B8;">ДМ</span>
+                                    Динамо Минск
                                 </div>
                                 <div class="status-badge status-out">Не выходит в ПО</div>
                             </td>
@@ -632,7 +660,9 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/e/e5/Metallurg_Magnitogorsk_logo.svg/240px-Metallurg_Magnitogorsk_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Металлург Мг"> Металлург Мг
+                                    <img src="file (4).webp" class="team-logo-img" alt="Металлург Мг" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#003366;">ММГ</span>
+                                    Металлург Мг
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -642,7 +672,9 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/0/0b/HC_Avangard_Omsk_logo.svg/240px-HC_Avangard_Omsk_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Авангард"> Авангард
+                                    <img src="file (5).webp" class="team-logo-img" alt="Авангард" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#E30613;">АВ</span>
+                                    Авангард
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -652,7 +684,9 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/0/06/HC_Ak_Bars_Kazan_logo.svg/240px-HC_Ak_Bars_Kazan_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Ак Барс"> Ак Барс
+                                    <img src="file (6).webp" class="team-logo-img" alt="Ак Барс" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#00843D;">АБ</span>
+                                    Ак Барс
                                 </div>
                                 <div class="status-badge status-in">Выход в ПО</div>
                             </td>
@@ -662,7 +696,9 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/6/62/HC_Traktor_Chelyabinsk_logo.svg/240px-HC_Traktor_Chelyabinsk_logo.svg.png" referrerpolicy="no-referrer" class="team-logo" alt="Трактор"> Трактор
+                                    <img src="file (7).webp" class="team-logo-img" alt="Трактор" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="team-logo-fallback" style="background:#005B9F;">ТР</span>
+                                    Трактор
                                 </div>
                                 <div class="status-badge status-out">Не выходит в ПО</div>
                             </td>
