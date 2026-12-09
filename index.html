@@ -332,16 +332,17 @@
             font-size: 1.05rem; 
         }
 
-        /* ====== СВЕТЯЩИЕСЯ ЛОГОТИПЫ (ИСПРАВЛЕНО) ====== */
+        /* ====== ЯРКИЕ ЛОГОТИПЫ (БЕЛЫЙ КРУГ + НЕОН) ====== */
         .team-logo-img {
-            width: 50px;
-            height: 50px;
+            width: 44px;
+            height: 44px;
             object-fit: contain;
             flex-shrink: 0;
-            /* Убирает белый фон */
-            mix-blend-mode: multiply; 
-            /* Делает логотипы яркими и добавляет постоянное неоновое свечение */
-            filter: brightness(1.8) contrast(1.2) drop-shadow(0 0 10px rgba(0, 212, 255, 0.7)); 
+            background-color: #ffffff; /* Белая подложка */
+            border-radius: 50%; /* Круглая форма */
+            padding: 4px; /* Отступ от краев */
+            border: 2px solid var(--neon); /* Неоновая обводка */
+            box-shadow: 0 0 10px rgba(0, 180, 255, 0.6); /* Свечение вокруг */
         }
 
         /* Запасной вариант, если картинка не загрузилась */
@@ -349,8 +350,8 @@
             display: none;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: #12233d;
             color: white;
@@ -510,7 +511,7 @@
             th:first-child, td:first-child { padding-left: 4px; padding-right: 4px; text-align: center; }
             
             /* Логотипы на телефоне */
-            .team-logo-img { width: 35px; height: 35px; }
+            .team-logo-img { width: 35px; height: 35px; padding: 3px; }
             .team-logo-fallback { width: 35px; height: 35px; font-size: 10px; }
             .team-name-inner { font-size: 0.9rem; gap: 6px; }
             .pos-badge { width: 22px; height: 22px; font-size: 0.7rem; }
@@ -583,7 +584,6 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- СКА (Звезда) -->
                                     <img src="file.webp" class="team-logo-img" alt="СКА" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#0033A0;">СКА</span>
                                     СКА
@@ -596,7 +596,6 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Спартак с логотипом Трактора (Олень) -->
                                     <img src="file (7).webp" class="team-logo-img" alt="Спартак" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#D50032;">СПР</span>
                                     Спартак
@@ -609,7 +608,6 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Торпедо с логотипом Ак Барса (Тигр) -->
                                     <img src="file (6).webp" class="team-logo-img" alt="Торпедо" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#003DA5;">ТОР</span>
                                     Торпедо
@@ -622,7 +620,6 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Динамо Минск с логотипом Авангарда (Буква D) -->
                                     <img src="file (5).webp" class="team-logo-img" alt="Динамо Минск" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#0057B8;">ДМ</span>
                                     Динамо Минск
@@ -666,7 +663,6 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Металлург (Лиса) -->
                                     <img src="file (4).webp" class="team-logo-img" alt="Металлург Мг" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#003366;">ММГ</span>
                                     Металлург Мг
@@ -679,7 +675,6 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Авангард с логотипом Динамо Минск (Птица) -->
                                     <img src="file (3).webp" class="team-logo-img" alt="Авангард" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#E30613;">АВ</span>
                                     Авангард
@@ -692,7 +687,6 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Ак Барс с логотипом Торпедо (Буква Т) -->
                                     <img src="file (2).webp" class="team-logo-img" alt="Ак Барс" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#00843D;">АБ</span>
                                     Ак Барс
@@ -705,7 +699,6 @@
                             <td><span class="pos-badge">4</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <!-- Трактор с логотипом Спартака (Буква С) -->
                                     <img src="file (1).webp" class="team-logo-img" alt="Трактор" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#005B9F;">ТР</span>
                                     Трактор
