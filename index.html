@@ -225,10 +225,13 @@
         .table-wrap {
             max-height: 600px;
             overflow-y: auto;
+            overflow-x: auto; /* Добавлено для прокрутки на телефоне */
+            -webkit-overflow-scrolling: touch;
         }
 
         .table-wrap::-webkit-scrollbar {
-            width: 10px;
+            width: 8px;
+            height: 8px;
         }
         .table-wrap::-webkit-scrollbar-track {
             background: #060b14;
@@ -243,6 +246,7 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 0.92rem;
+            white-space: nowrap;
         }
 
         thead {
@@ -314,7 +318,6 @@
         .pos-4 .pos-badge { background: #e74c3c; color: #fff; border-color: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.6); }
 
         .team-name {
-            white-space: nowrap;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -438,6 +441,31 @@
             margin: 0 8px;
             text-shadow: 0 0 8px var(--neon);
         }
+
+        /* ====== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ ====== */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            header { padding: 15px; }
+            header h1 { font-size: 1.5rem; }
+            .progress-section { padding: 15px; }
+            .tabs { gap: 10px; }
+            .tab-btn { padding: 10px 20px; font-size: 0.85rem; }
+            
+            /* Таблица на телефоне */
+            table { font-size: 0.8rem; }
+            th { padding: 10px 4px; font-size: 0.7rem; }
+            td { padding: 10px 4px; }
+            td:first-child, th:first-child { padding-left: 8px; }
+            .team-logo { display: none; } /* Скрываем логотипы для компактности */
+            .pos-badge { width: 20px; height: 20px; line-height: 20px; font-size: 0.65rem; }
+            
+            /* Расписание на телефоне */
+            .schedule-container { padding: 10px; }
+            .match-row { padding: 12px 10px; }
+            .match-time { width: 60px; padding: 3px 6px; font-size: 0.7rem; }
+            .match-teams { font-size: 0.8rem; margin-left: 10px; }
+            .day-header { padding: 10px 15px; font-size: 0.9rem; }
+        }
     </style>
 </head>
 <body>
@@ -448,7 +476,6 @@
         <p>Регулярный чемпионат • Западная и Восточная конференции</p>
     </header>
 
-    <!-- ====== ПРОГРЕСС СЕЗОНА ====== -->
     <div class="progress-section">
         <div class="progress-label">
             <span class="title">📊 Прогресс регулярного чемпионата</span>
@@ -460,15 +487,12 @@
         <div class="progress-percent">Сыграно 0 из 68 матчей — 0%</div>
     </div>
 
-    <!-- ====== КНОПКИ-ВКЛАДКИ ====== -->
     <div class="tabs">
         <button class="tab-btn active" onclick="openTab(event, 'table')">🏆 Турнирная таблица</button>
         <button class="tab-btn" onclick="openTab(event, 'schedule')">📅 Расписание игр</button>
     </div>
 
-    <!-- ====== ТУРНИРНАЯ ТАБЛИЦА ====== -->
     <div id="table" class="tab-content active">
-
         <!-- ЗАПАДНАЯ КОНФЕРЕНЦИЯ -->
         <div class="card">
             <div class="card-header">🏆 Турнирная таблица — старт сезона</div>
@@ -515,9 +539,9 @@
                 </table>
             </div>
             <div class="legend">
-                <span><i style="background:#2ecc71;"></i> 1-е место (Зеленый)</span>
-                <span><i style="background:#f1c40f;"></i> 2-3 место (Желтый)</span>
-                <span><i style="background:#e74c3c;"></i> 4-е место (Красный)</span>
+                <span><i style="background:#2ecc71;"></i> 1-е место</span>
+                <span><i style="background:#f1c40f;"></i> 2-3 место</span>
+                <span><i style="background:#e74c3c;"></i> 4-е место</span>
             </div>
         </div>
 
@@ -566,208 +590,114 @@
                 </table>
             </div>
         </div>
-
     </div>
 
-    <!-- ====== РАСПИСАНИЕ ИГР ====== -->
     <div id="schedule" class="tab-content">
         <div class="card">
             <div class="card-header">📅 Расписание игр (по 2 матча в день)</div>
-            
             <div class="schedule-container">
 
-                <!-- 12 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Суббота, 12 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Лада <span class="vs">—</span> Ак Барс</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Нефтехимик <span class="vs">—</span> Амур</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Лада <span class="vs">—</span> Ак Барс</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Нефтехимик <span class="vs">—</span> Амур</span></li>
                     </ul>
                 </div>
 
-                <!-- 13 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Воскресенье, 13 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Северсталь <span class="vs">—</span> Торпедо</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Автомобилист <span class="vs">—</span> Трактор</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Северсталь <span class="vs">—</span> Торпедо</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Автомобилист <span class="vs">—</span> Трактор</span></li>
                     </ul>
                 </div>
 
-                <!-- 14 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Понедельник, 14 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Сибирь <span class="vs">—</span> Барыс</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Локомотив <span class="vs">—</span> Динамо Минск</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Сибирь <span class="vs">—</span> Барыс</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Локомотив <span class="vs">—</span> Динамо Минск</span></li>
                     </ul>
                 </div>
 
-                <!-- 15 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Вторник, 15 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Адмирал <span class="vs">—</span> Авангард</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Металлург <span class="vs">—</span> Ак Барс</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Адмирал <span class="vs">—</span> Авангард</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Металлург <span class="vs">—</span> Ак Барс</span></li>
                     </ul>
                 </div>
 
-                <!-- 16 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Среда, 16 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Торпедо <span class="vs">—</span> Северсталь</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Трактор <span class="vs">—</span> Автомобилист</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Торпедо <span class="vs">—</span> Северсталь</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Трактор <span class="vs">—</span> Автомобилист</span></li>
                     </ul>
                 </div>
 
-                <!-- 17 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Четверг, 17 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Лада <span class="vs">—</span> Нефтехимик</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Салават Юлаев <span class="vs">—</span> Сибирь</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Лада <span class="vs">—</span> Нефтехимик</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Салават Юлаев <span class="vs">—</span> Сибирь</span></li>
                     </ul>
                 </div>
 
-                <!-- 18 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Пятница, 18 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Амур <span class="vs">—</span> Адмирал</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Барыс <span class="vs">—</span> Металлург</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Амур <span class="vs">—</span> Адмирал</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Барыс <span class="vs">—</span> Металлург</span></li>
                     </ul>
                 </div>
 
-                <!-- 19 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Суббота, 19 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">СКА <span class="vs">—</span> Динамо Мск</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Сочи <span class="vs">—</span> Шанхайские Драконы</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">СКА <span class="vs">—</span> Динамо Мск</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Сочи <span class="vs">—</span> Шанхайские Драконы</span></li>
                     </ul>
                 </div>
 
-                <!-- 20 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Воскресенье, 20 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Северсталь <span class="vs">—</span> Спартак</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Автомобилист <span class="vs">—</span> Салават Юлаев</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Северсталь <span class="vs">—</span> Спартак</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Автомобилист <span class="vs">—</span> Салават Юлаев</span></li>
                     </ul>
                 </div>
 
-                <!-- 21 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Понедельник, 21 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Локомотив <span class="vs">—</span> Торпедо</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Динамо Минск <span class="vs">—</span> Лада</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Локомотив <span class="vs">—</span> Торпедо</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Динамо Минск <span class="vs">—</span> Лада</span></li>
                     </ul>
                 </div>
 
-                <!-- 22 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Вторник, 22 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Металлург <span class="vs">—</span> Амур</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Авангард <span class="vs">—</span> Барыс</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Металлург <span class="vs">—</span> Амур</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Авангард <span class="vs">—</span> Барыс</span></li>
                     </ul>
                 </div>
 
-                <!-- 23 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Среда, 23 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Шанхайские Драконы <span class="vs">—</span> Динамо Мск</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Трактор <span class="vs">—</span> СКА</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Шанхайские Драконы <span class="vs">—</span> Динамо Мск</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Трактор <span class="vs">—</span> СКА</span></li>
                     </ul>
                 </div>
 
-                <!-- 24 ДЕКАБРЯ -->
                 <div class="day-card">
                     <div class="day-header">Четверг, 24 декабря 2026</div>
                     <ul class="match-list">
-                        <li class="match-row">
-                            <span class="match-time">18:30</span>
-                            <span class="match-teams">Сибирь <span class="vs">—</span> Автомобилист</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:00</span>
-                            <span class="match-teams">Салават Юлаев <span class="vs">—</span> ЦСКА</span>
-                        </li>
+                        <li class="match-row"><span class="match-time">18:30</span><span class="match-teams">Сибирь <span class="vs">—</span> Автомобилист</span></li>
+                        <li class="match-row"><span class="match-time">19:00</span><span class="match-teams">Салават Юлаев <span class="vs">—</span> ЦСКА</span></li>
                     </ul>
                 </div>
 
