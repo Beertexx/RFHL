@@ -332,15 +332,16 @@
             font-size: 1.05rem; 
         }
 
-        /* Стили для картинок-логотипов */
+        /* ====== СВЕТЯЩИЕСЯ ЛОГОТИПЫ (ИСПРАВЛЕНО) ====== */
         .team-logo-img {
             width: 50px;
             height: 50px;
             object-fit: contain;
             flex-shrink: 0;
-            /* МАГИЯ CSS: убирает белый фон и делает картинку ярче */
+            /* Убирает белый фон */
             mix-blend-mode: multiply; 
-            filter: brightness(1.3) contrast(1.2) drop-shadow(0 0 5px rgba(255,255,255,0.2));
+            /* Делает логотипы яркими и добавляет постоянное неоновое свечение */
+            filter: brightness(1.8) contrast(1.2) drop-shadow(0 0 10px rgba(0, 212, 255, 0.7)); 
         }
 
         /* Запасной вариант, если картинка не загрузилась */
