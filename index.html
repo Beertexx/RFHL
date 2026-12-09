@@ -383,13 +383,11 @@
             height: 50px;
             object-fit: contain;
             flex-shrink: 0;
+            /* Постоянное неоновое свечение */
             filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.8));
         }
 
-        /* Для новых прозрачных PNG логотипов */
-        .no-bg { /* ... */ }
-
-        /* Для старых WEBP логотипов с белым фоном */
+        /* Белый фон и неоновая обводка для ВСЕХ логотипов */
         .has-bg {
             background-color: #ffffff;
             border-radius: 50%;
@@ -645,7 +643,7 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="file.webp%20(2).png" class="team-logo-img no-bg" alt="СКА" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="file.webp%20(2).png" class="team-logo-img has-bg" alt="СКА" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#0033A0;">СКА</span>
                                     СКА
                                 </div>
@@ -657,7 +655,7 @@
                             <td><span class="pos-badge">2</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="без%20имени.png" class="team-logo-img no-bg" alt="Спартак" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="без%20имени.png" class="team-logo-img has-bg" alt="Спартак" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#D50032;">СПР</span>
                                     Спартак
                                 </div>
@@ -724,7 +722,7 @@
                             <td><span class="pos-badge">1</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="Металлург.png" class="team-logo-img no-bg" alt="Металлург Мг" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="Металлург.png" class="team-logo-img has-bg" alt="Металлург Мг" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#003366;">ММГ</span>
                                     Металлург Мг
                                 </div>
@@ -748,7 +746,7 @@
                             <td><span class="pos-badge">3</span></td>
                             <td class="team-cell">
                                 <div class="team-name-inner">
-                                    <img src="HC_Ak_Bars_Logo.png" class="team-logo-img no-bg" alt="Ак Барс" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="HC_Ak_Bars_Logo.png" class="team-logo-img has-bg" alt="Ак Барс" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <span class="team-logo-fallback" style="background:#00843D;">АБ</span>
                                     Ак Барс
                                 </div>
