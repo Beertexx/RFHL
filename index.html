@@ -225,7 +225,7 @@
         .table-wrap {
             max-height: 600px;
             overflow-y: auto;
-            overflow-x: auto; /* Добавлено для прокрутки на телефоне */
+            overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
 
@@ -317,10 +317,18 @@
         .pos-2 .pos-badge, .pos-3 .pos-badge { background: #f1c40f; color: #1a2b3c; border-color: #f1c40f; box-shadow: 0 0 10px rgba(241,196,15,0.6); }
         .pos-4 .pos-badge { background: #e74c3c; color: #fff; border-color: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.6); }
 
-        .team-name {
+        /* Блок с названием и статусом */
+        .team-cell {
+            text-align: left;
+            padding-left: 16px !important;
+        }
+
+        .team-name-inner {
             display: flex;
             align-items: center;
             gap: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .team-logo {
@@ -338,6 +346,31 @@
             letter-spacing: 0.3px;
             box-shadow: 0 0 8px rgba(0, 180, 255, 0.35);
             border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-in {
+            color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            box-shadow: 0 0 8px rgba(46, 204, 113, 0.2);
+        }
+
+        .status-out {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.4);
+            box-shadow: 0 0 8px rgba(231, 76, 60, 0.2);
         }
 
         .legend {
@@ -362,7 +395,7 @@
             vertical-align: middle;
         }
 
-        /* ====== РАСПИСАНИЕ (ПО ДНЯМ) ====== */
+        /* ====== РАСПИСАНИЕ ====== */
         .schedule-container {
             padding: 20px;
         }
@@ -459,6 +492,11 @@
             .team-logo { display: none; } /* Скрываем логотипы для компактности */
             .pos-badge { width: 20px; height: 20px; line-height: 20px; font-size: 0.65rem; }
             
+            /* Статусы на телефоне */
+            .team-cell { padding-left: 8px !important; }
+            .team-name-inner { font-size: 0.85rem; }
+            .status-badge { font-size: 0.55rem; padding: 1px 4px; margin-top: 4px; }
+            
             /* Расписание на телефоне */
             .schedule-container { padding: 10px; }
             .match-row { padding: 12px 10px; }
@@ -493,6 +531,7 @@
     </div>
 
     <div id="table" class="tab-content active">
+        
         <!-- ЗАПАДНАЯ КОНФЕРЕНЦИЯ -->
         <div class="card">
             <div class="card-header">🏆 Турнирная таблица — старт сезона</div>
@@ -517,22 +556,34 @@
                     <tbody>
                         <tr class="pos-1">
                             <td><span class="pos-badge">1</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">СКА</span> СКА</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#0033A0;">СКА</span> СКА</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-2">
                             <td><span class="pos-badge">2</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#D50032;">Спр</span> Спартак</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#D50032;">Спр</span> Спартак</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-3">
                             <td><span class="pos-badge">3</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#003DA5;">Тор</span> Торпедо</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#003DA5;">Тор</span> Торпедо</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-4">
                             <td><span class="pos-badge">4</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0057B8;">ДМ</span> Динамо Минск</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#0057B8;">ДМ</span> Динамо Минск</div>
+                                <div class="status-badge status-out">Не выходит в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                     </tbody>
@@ -568,30 +619,44 @@
                     <tbody>
                         <tr class="pos-1">
                             <td><span class="pos-badge">1</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#003366;">ММг</span> Металлург Мг</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#003366;">ММг</span> Металлург Мг</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-2">
                             <td><span class="pos-badge">2</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#E30613;">Ав</span> Авангард</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#E30613;">Ав</span> Авангард</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-3">
                             <td><span class="pos-badge">3</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#00843D;">АБ</span> Ак Барс</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#00843D;">АБ</span> Ак Барс</div>
+                                <div class="status-badge status-in">Выход в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-4">
                             <td><span class="pos-badge">4</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#005B9F;">Тр</span> Трактор</td>
+                            <td class="team-cell">
+                                <div class="team-name-inner"><span class="team-logo" style="background:#005B9F;">Тр</span> Трактор</div>
+                                <div class="status-badge status-out">Не выходит в ПО</div>
+                            </td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
+
     </div>
 
+    <!-- РАСПИСАНИЕ -->
     <div id="schedule" class="tab-content">
         <div class="card">
             <div class="card-header">📅 Расписание игр (по 2 матча в день)</div>
