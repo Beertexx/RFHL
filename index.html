@@ -270,7 +270,7 @@
         }
 
         td {
-            padding: 9px 8px;
+            padding: 12px 8px;
             text-align: center;
             border-bottom: 1px solid var(--line);
             color: var(--text);
@@ -287,13 +287,14 @@
         }
 
         tbody tr:hover {
-            background: rgba(0, 180, 255, 0.07);
-            box-shadow: inset 0 0 12px rgba(0, 180, 255, 0.1);
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.1);
+            filter: brightness(1.2);
         }
 
-        .pos-1 { background: rgba(241, 196, 15, 0.07); }
-        .pos-2 { background: rgba(189, 195, 199, 0.06); }
-        .pos-3 { background: rgba(230, 126, 34, 0.07); }
+        /* Цвета мест */
+        .pos-1 { background: rgba(46, 204, 113, 0.15); } /* Зеленый */
+        .pos-2, .pos-3 { background: rgba(241, 196, 15, 0.15); } /* Желтый */
+        .pos-4 { background: rgba(231, 76, 60, 0.15); } /* Красный */
 
         .pos-badge {
             display: inline-block;
@@ -308,9 +309,9 @@
             border: 1px solid rgba(0, 180, 255, 0.35);
         }
 
-        .pos-badge.gold { background: #f1c40f; color: #1a2b3c; border-color: #f1c40f; box-shadow: 0 0 10px rgba(241,196,15,0.6); }
-        .pos-badge.silver { background: #bdc3c7; color: #1a2b3c; border-color: #bdc3c7; box-shadow: 0 0 10px rgba(189,195,199,0.5); }
-        .pos-badge.bronze { background: #e67e22; color: #fff; border-color: #e67e22; box-shadow: 0 0 10px rgba(230,126,34,0.5); }
+        .pos-1 .pos-badge { background: #2ecc71; color: #fff; border-color: #2ecc71; box-shadow: 0 0 10px rgba(46,204,113,0.6); }
+        .pos-2 .pos-badge, .pos-3 .pos-badge { background: #f1c40f; color: #1a2b3c; border-color: #f1c40f; box-shadow: 0 0 10px rgba(241,196,15,0.6); }
+        .pos-4 .pos-badge { background: #e74c3c; color: #fff; border-color: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.6); }
 
         .team-name {
             white-space: nowrap;
@@ -358,7 +359,7 @@
             vertical-align: middle;
         }
 
-        /* ====== РАСПИСАНИЕ (БЛОКИ ПО ДНЯМ) ====== */
+        /* ====== РАСПИСАНИЕ (ПО ДНЯМ) ====== */
         .schedule-container {
             padding: 20px;
         }
@@ -491,68 +492,32 @@
                     </thead>
                     <tbody>
                         <tr class="pos-1">
-                            <td><span class="pos-badge gold">1</span></td>
+                            <td><span class="pos-badge">1</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#0033A0;">СКА</span> СКА</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-2">
-                            <td><span class="pos-badge silver">2</span></td>
+                            <td><span class="pos-badge">2</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#D50032;">Спр</span> Спартак</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-3">
-                            <td><span class="pos-badge bronze">3</span></td>
+                            <td><span class="pos-badge">3</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#003DA5;">Тор</span> Торпедо</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
-                        <tr>
+                        <tr class="pos-4">
                             <td><span class="pos-badge">4</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Лада</span> Лада</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">5</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Сочи</span> Сочи</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">6</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#C8102E;">Лок</span> Локомотив</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">7</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#C8102E;">ЦСКА</span> ЦСКА</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">8</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0057B8;">ДМск</span> Динамо Москва</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">9</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#FFD700;">Сев</span> Северсталь</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">10</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#0057B8;">ДМ</span> Динамо Минск</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">11</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#C8102E;">ШД</span> Шанхайские Драконы</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <div class="legend">
-                <span><i style="background:#f1c40f;"></i> 1-е место</span>
-                <span><i style="background:#bdc3c7;"></i> 2-е место</span>
-                <span><i style="background:#e67e22;"></i> 3-е место</span>
-                <span>И — игры, В — победы, ВО — в овертайме, ВБ — по буллитам, ПО — поражение в овертайме, ПБ — по буллитам, П — поражения, Ш — шайбы, О — очки</span>
+                <span><i style="background:#2ecc71;"></i> 1-е место (Зеленый)</span>
+                <span><i style="background:#f1c40f;"></i> 2-3 место (Желтый)</span>
+                <span><i style="background:#e74c3c;"></i> 4-е место (Красный)</span>
             </div>
         </div>
 
@@ -578,58 +543,23 @@
                     </thead>
                     <tbody>
                         <tr class="pos-1">
-                            <td><span class="pos-badge gold">1</span></td>
+                            <td><span class="pos-badge">1</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#003366;">ММг</span> Металлург Мг</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-2">
-                            <td><span class="pos-badge silver">2</span></td>
+                            <td><span class="pos-badge">2</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#E30613;">Ав</span> Авангард</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                         <tr class="pos-3">
-                            <td><span class="pos-badge bronze">3</span></td>
+                            <td><span class="pos-badge">3</span></td>
                             <td class="team-name"><span class="team-logo" style="background:#00843D;">АБ</span> Ак Барс</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
-                        <tr>
+                        <tr class="pos-4">
                             <td><span class="pos-badge">4</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#005B9F;">Авт</span> Автомобилист</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">5</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Тр</span> Трактор</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">6</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#003DA5;">Неф</span> Нефтехимик</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">7</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#007A33;">СЮ</span> Салават Юлаев</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">8</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Сиб</span> Сибирь</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">9</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#00A0E3;">Бар</span> Барыс</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">10</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Амур</span> Амур</td>
-                            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
-                        </tr>
-                        <tr>
-                            <td><span class="pos-badge">11</span></td>
-                            <td class="team-name"><span class="team-logo" style="background:#0033A0;">Адм</span> Адмирал</td>
+                            <td class="team-name"><span class="team-logo" style="background:#005B9F;">Тр</span> Трактор</td>
                             <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0-0</td><td><strong>0</strong></td>
                         </tr>
                     </tbody>
@@ -639,10 +569,10 @@
 
     </div>
 
-    <!-- ====== РАСПИСАНИЕ ИГР (ПО ДНЯМ) ====== -->
+    <!-- ====== РАСПИСАНИЕ ИГР ====== -->
     <div id="schedule" class="tab-content">
         <div class="card">
-            <div class="card-header">📅 Расписание игр (по 3 матча в день)</div>
+            <div class="card-header">📅 Расписание игр (по 2 матча в день)</div>
             
             <div class="schedule-container">
 
@@ -657,10 +587,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Нефтехимик <span class="vs">—</span> Амур</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Динамо Мск <span class="vs">—</span> Салават Юлаев</span>
                         </li>
                     </ul>
                 </div>
@@ -677,10 +603,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Автомобилист <span class="vs">—</span> Трактор</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">СКА <span class="vs">—</span> Спартак</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -695,10 +617,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Локомотив <span class="vs">—</span> Динамо Минск</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">ЦСКА <span class="vs">—</span> Шанхайские Драконы</span>
                         </li>
                     </ul>
                 </div>
@@ -715,10 +633,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Металлург <span class="vs">—</span> Ак Барс</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Динамо Мск <span class="vs">—</span> Сочи</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -733,10 +647,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Трактор <span class="vs">—</span> Автомобилист</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Спартак <span class="vs">—</span> СКА</span>
                         </li>
                     </ul>
                 </div>
@@ -753,10 +663,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Салават Юлаев <span class="vs">—</span> Сибирь</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Динамо Минск <span class="vs">—</span> ЦСКА</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -771,10 +677,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Барыс <span class="vs">—</span> Металлург</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Авангард <span class="vs">—</span> Локомотив</span>
                         </li>
                     </ul>
                 </div>
@@ -791,10 +693,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Сочи <span class="vs">—</span> Шанхайские Драконы</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Ак Барс <span class="vs">—</span> Трактор</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -809,10 +707,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Автомобилист <span class="vs">—</span> Салават Юлаев</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Нефтехимик <span class="vs">—</span> Сибирь</span>
                         </li>
                     </ul>
                 </div>
@@ -829,10 +723,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Динамо Минск <span class="vs">—</span> Лада</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">ЦСКА <span class="vs">—</span> Сочи</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -848,10 +738,6 @@
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Авангард <span class="vs">—</span> Барыс</span>
                         </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Адмирал <span class="vs">—</span> Ак Барс</span>
-                        </li>
                     </ul>
                 </div>
 
@@ -866,10 +752,6 @@
                         <li class="match-row">
                             <span class="match-time">19:00</span>
                             <span class="match-teams">Трактор <span class="vs">—</span> СКА</span>
-                        </li>
-                        <li class="match-row">
-                            <span class="match-time">19:30</span>
-                            <span class="match-teams">Спартак <span class="vs">—</span> Динамо Минск</span>
                         </li>
                     </ul>
                 </div>
